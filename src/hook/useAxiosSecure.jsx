@@ -4,8 +4,10 @@ import useAuth from './useAuth';
 
 
 
+const baseURL = import.meta.env.VITE_API_URL || "https://foodapp-server-fs7m.onrender.com";
+
 const axiosSecure = axios.create({
-    baseURL: "http://localhost:3000"
+    baseURL
 })
 const useAxiosSecure = () => {
     const navigate = useNavigate()

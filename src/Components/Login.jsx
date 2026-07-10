@@ -48,10 +48,11 @@ const Login = () => {
                 name: result?.user?.displayName,
                 email: result?.user?.email,
             }
+            navigate("/", { replace: true });
             axiosPublic.post("/users", userInfo)
-                .then(() => {
-                    navigate("/",{replace:true})
-                })
+                .catch((error) => {
+                    console.error("Failed to save Google user to backend:", error);
+                });
         })
             .catch((error) => console.log(error));
     }
