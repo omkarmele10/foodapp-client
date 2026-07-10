@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+@plugin "daisyui";
+
+@theme {
+  --color-blue: #3333cc;
+  /*primay to access this color */
+  --color-red: #e60000;
+  --color-secondary: #555;
+  --color-primaryBG: #f2f2f2;
+}
+
+header {
+  z-index: 10001 !important;
+}
+
+.section-container {
+  @apply max-w-screen-2xl container mx-auto xl:px-24 px-4;
+}
+
+
+.subtitle {
+  @apply text-red uppercase tracking-wide font-medium text-lg;
+}
+
+.title {
+  @apply text-4xl md:text-5xl font-bold my-2 leading-snug;
+}
+
+.heartStar {
+  border-radius: 0px 28px 0px 28px;
+}
+
+.active {
+  font-weight: 900;
+  color: blue;
+  border-radius: 5px;
+  /* padding:3px; */
+}
+
+
+/* for removing arrow in input field */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "salad-1",
+    "name": "Greek Salad",
+    "recipe": "Fresh cucumber, tomato, olives, onion, and feta tossed in a light olive oil dressing.",
+    "image": "/images/recipes/img1.png",
+    "category": "salad",
+    "price": 9.99
+  },
+  {
+    "_id": "salad-2",
+    "name": "Caesar Salad",
+    "recipe": "Crisp romaine lettuce, crunchy croutons, parmesan, and creamy Caesar dressing.",
+    "image": "/images/recipes/img2.png",
+    "category": "salad",
+    "price": 10.99
+  },
+  {
+    "_id": "salad-3",
+    "name": "Avocado Garden Salad",
+    "recipe": "Mixed greens with avocado, carrots, sweet corn, and a zesty lemon herb dressing.",
+    "image": "/images/recipes/img3.png",
+    "category": "salad",
+    "price": 11.49
+  },
+  {
+    "_id": "pizza-1",
+    "name": "Margherita Pizza",
+    "recipe": "Classic pizza topped with mozzarella, tomato sauce, and fresh basil.",
+    "image": "/images/recipes/img1.png",
+    "category": "pizza",
+    "price": 13.99
+  },
+  {
+    "_id": "pizza-2",
+    "name": "Veggie Supreme Pizza",
+    "recipe": "Loaded with capsicum, onion, mushrooms, olives, and melted cheese.",
+    "image": "/images/recipes/img2.png",
+    "category": "pizza",
+    "price": 15.49
+  },
+  {
+    "_id": "pizza-3",
+    "name": "Farmhouse Pizza",
+    "recipe": "A hearty pizza with fresh vegetables, rich tomato sauce, and extra mozzarella.",
+    "image": "/images/recipes/img3.png",
+    "category": "pizza",
+    "price": 16.25
+  },
+  {
+    "_id": "soups-1",
+    "name": "Tomato Soup",
+    "recipe": "Smooth and comforting tomato soup finished with cream and herbs.",
+    "image": "/images/recipes/img1.png",
+    "category": "soups",
+    "price": 6.99
+  },
+  {
+    "_id": "soups-2",
+    "name": "Sweet Corn Soup",
+    "recipe": "A warm bowl of sweet corn soup with vegetables and mild seasoning.",
+    "image": "/images/recipes/img2.png",
+    "category": "soups",
+    "price": 7.49
+  },
+  {
+    "_id": "soups-3",
+    "name": "Hot and Sour Soup",
+    "recipe": "A flavorful soup with vegetables, pepper, and a spicy tangy finish.",
+    "image": "/images/recipes/img3.png",
+    "category": "soups",
+    "price": 7.99
+  },
+  {
+    "_id": "deserts-1",
+    "name": "Chocolate Brownie",
+    "recipe": "Rich chocolate brownie served soft, dense, and full of cocoa flavor.",
+    "image": "/images/recipes/img1.png",
+    "category": "deserts",
+    "price": 5.99
+  },
+  {
+    "_id": "deserts-2",
+    "name": "Vanilla Ice Cream",
+    "recipe": "Creamy vanilla ice cream with a smooth texture and classic sweet taste.",
+    "image": "/images/recipes/img2.png",
+    "category": "deserts",
+    "price": 4.99
+  },
+  {
+    "_id": "deserts-3",
+    "name": "Strawberry Cheesecake",
+    "recipe": "Soft cheesecake topped with strawberry glaze and a buttery biscuit base.",
+    "image": "/images/recipes/img3.png",
+    "category": "deserts",
+    "price": 6.49
+  },
+  {
+    "_id": "drinks-1",
+    "name": "Fresh Lime Soda",
+    "recipe": "Chilled lime soda with a refreshing citrus kick and light fizz.",
+    "image": "/images/recipes/img1.png",
+    "category": "drinks",
+    "price": 3.99
+  },
+  {
+    "_id": "drinks-2",
+    "name": "Cold Coffee",
+    "recipe": "Creamy cold coffee blended with milk, ice, and a touch of sweetness.",
+    "image": "/images/recipes/img2.png",
+    "category": "drinks",
+    "price": 4.49
+  },
+  {
+    "_id": "drinks-3",
+    "name": "Mango Smoothie",
+    "recipe": "A thick and fruity mango smoothie made fresh and served chilled.",
+    "image": "/images/recipes/img3.png",
+    "category": "drinks",
+    "price": 4.99
+  }
+]
