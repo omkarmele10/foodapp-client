@@ -68,7 +68,7 @@ const Cards = ({ item }) => {
         }
 
         notify('error', 'Please Login to save Item !');
-        navigate('/signup', { state: { from: location } });
+        navigate('/login', { state: { from: location } });
     }
 
     return (
@@ -82,7 +82,7 @@ const Cards = ({ item }) => {
                 <figure>
                     <img
                         src={item.image}
-                        className="hover:scale-105 transition-all duration-200  h-35 md:h-52  "
+                        className="hover:scale-105 transition-all duration-200  h-35 md:h-52 p-2  "
                         alt="img" />
                 </figure>
             </Link>

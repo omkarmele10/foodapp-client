@@ -94,7 +94,7 @@ const CartPage = () => {
       })
   }
 
-  const cartSubTotal = cart.reduce((total, item) => {
+  const cartSubTotal = cart?.reduce((total, item) => {
     return total + calculatePrice(item);
   }, 0);
   const orderTotal = cartSubTotal;

@@ -70,10 +70,18 @@ const router = createBrowserRouter([
                 element: <UpdateProfile />
             }, {
                 path: "/cart-page",
-                element: <CartPage />
+                element: (
+                    <PrivateRoute>
+                        <CartPage />
+                    </PrivateRoute>
+                )
             }, {
                 path: "/process-checkout",
-                element: <Payment />
+                element: (
+                    <PrivateRoute>
+                        <Payment />
+                    </PrivateRoute>
+                )
             },
             // admin
             {
