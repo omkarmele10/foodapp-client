@@ -157,11 +157,11 @@ const AssistantChat = () => {
           )}
           <form
             onSubmit={sendMessage}
-            className="flex gap-2 border-t bg-white p-3"
+            className="flex gap-2 border-t border-gray-200 bg-white p-3"
           >
             <input
               aria-label="Message the food assistant"
-              className="min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:border-blue"
+              className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
               placeholder="Ask about food or your order…"
               maxLength={1000}
               value={input}
@@ -170,7 +170,7 @@ const AssistantChat = () => {
             <button
               disabled={busy || !input.trim()}
               aria-label="Send message"
-              className="btn bg-blue text-white disabled:opacity-50"
+              className="btn border-0 bg-blue text-white disabled:opacity-50"
             >
               <FaPaperPlane />
             </button>
