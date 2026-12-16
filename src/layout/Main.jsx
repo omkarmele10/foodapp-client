@@ -7,6 +7,7 @@ import LoadingSpinner from "../Components/LoadingSpinner"
 import { ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 import ScrollToTop from "./ScrollToTop"
+import AssistantChat from "../Components/AssistantChat"
 
 const Main = () => {
     const { loading } = useContext(AuthContext);
@@ -24,6 +25,7 @@ const Main = () => {
                         <Outlet />
                     </div>
                     {!hideShell && <Footer />}
+                    {!hideShell && <AssistantChat />}
                 </div>
             )}
             <ToastContainer
