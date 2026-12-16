@@ -1,9 +1,22 @@
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { FaComments, FaPaperPlane, FaTimes } from "react-icons/fa";
+import { FaComments, FaPaperPlane, FaSpinner, FaTimes } from "react-icons/fa";
 import useAuth from "../hook/useAuth";
 import useAxiosSecure from "../hook/useAxiosSecure";
 import { notify } from "./ToastNotification";
+
+const cleanAssistantText = (text) => text
+  .replace(/\*\*(.*?)\*\*/gs, "$1")
+  .replace(/__(.*?)__/gs, "$1")
+  .replace(/(?<!\*)\*(?!\s)(.*?)\*(?!\*)/gs, "$1")
+  .replace(/^\s*[-*]\s+/gm, "• ");
+
+const getSearchLabel = (text) => {
+  if (/\b(order|status|tracking|delivered|delivery status)\b/i.test(text)) return "Checking your latest orders";
+  if (/\b(food|dish|menu|eat|vegetarian|vegan|recommend|available|biryani|price)\b/i.test(text)) return "Searching the menu";
+  if (/\b(refund|cancel|cancellation|policy|support|fee)\b/i.test(text)) return "Checking store information";
+  return "Preparing a reply";
+};
 
 const AssistantChat = () => {
   const [open, setOpen] = useState(false);
@@ -15,6 +28,7 @@ const AssistantChat = () => {
     },
   ]);
   const [busy, setBusy] = useState(false);
+  const [pendingQuery, setPendingQuery] = useState("");
   const { user } = useAuth();
   const api = useAxiosSecure();
   const navigate = useNavigate();
@@ -22,6 +36,7 @@ const AssistantChat = () => {
   const history = useMemo(
     () =>
       messages
+        .filter((message, index) => index > 0 || message.role !== "assistant")
         .slice(-8)
         .map((message) => ({
           role: message.role === "assistant" ? "model" : "user",
@@ -41,6 +56,7 @@ const AssistantChat = () => {
     }
     setInput("");
     setMessages((current) => [...current, { role: "user", text }]);
+    setPendingQuery(text);
     setBusy(true);
     try {
       const response = await api.post("/api/assistant/chat", {
@@ -64,6 +80,7 @@ const AssistantChat = () => {
         { role: "assistant", text: message },
       ]);
     } finally {
+      setPendingQuery("");
       setBusy(false);
     }
   };
@@ -115,7 +132,7 @@ const AssistantChat = () => {
                 key={`${index}-${message.role}`}
                 className={`max-w-[92%] rounded-xl px-3 py-2 text-sm ${message.role === "user" ? "ml-auto bg-blue text-white" : "bg-white text-gray-800 shadow-sm"}`}
               >
-                <p className="whitespace-pre-wrap">{message.text}</p>
+                <p className="whitespace-pre-wrap">{message.role === "assistant" ? cleanAssistantText(message.text) : message.text}</p>
                 {message.dishes?.length > 0 && (
                   <div className="mt-2 space-y-2">
                     {message.dishes.map((dish) => (
@@ -147,7 +164,11 @@ const AssistantChat = () => {
               </div>
             ))}
             {busy && (
-              <p className="text-xs text-gray-500">Finding an answer…</p>
+              <div className="flex w-fit items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-gray-700 shadow-sm" role="status" aria-live="polite">
+                <FaSpinner className="animate-spin text-blue" aria-hidden="true" />
+                <span>{getSearchLabel(pendingQuery)}</span>
+                <span className="flex gap-0.5" aria-hidden="true"><i className="h-1 w-1 animate-bounce rounded-full bg-blue [animation-delay:-0.2s]" /><i className="h-1 w-1 animate-bounce rounded-full bg-blue [animation-delay:-0.1s]" /><i className="h-1 w-1 animate-bounce rounded-full bg-blue" /></span>
+              </div>
             )}
           </div>
           {!user && (
