@@ -39,8 +39,9 @@ const UpdateProfile = () => {
                         <label className="label">Enter Name</label>
                         <input type="name" className="input" placeholder="Name" required  {...register("name")} />
 
-                        <label className="label">Enter Photo URL</label>
-                        <input type="text" className="input" placeholder="photo_URL" required  {...register("photo_URL")} />
+                        {/* <label className="label">Enter Photo URL</label>
+                        <input type="text" className="input" placeholder="photo_URL" required  {...register("photo_URL")} /> */
+                        }
                         <button className="btn btn-neutral mt-4 bg-blue">Save</button>
                     </fieldset>
                 </form>
